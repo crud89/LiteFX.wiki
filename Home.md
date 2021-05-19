@@ -1,1 +1,1 @@
-Welcome to LiteFX ✨!
+Welcome to LiteFX ✨ - an extensible, descriptive, modern computer graphics and rendering engine, written in C++20.
