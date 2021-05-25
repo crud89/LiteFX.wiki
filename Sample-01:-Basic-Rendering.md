@@ -1,1 +1,0 @@
-# Sample 01: Basic Rendering
