@@ -13,6 +13,9 @@
   - [Application Model](Application-Model)
   - [Backends](Backends)
   - [Logging](Logging)
+- [CMake Integration](CMake-Integration)
+  - [Shader Targets](Shader-Module-Targets)
+  - [Asset Directories](Asset-Directories)
 
 [Architecture](Architecture)
 - [Adapters and Devices](Adapters-and-Devices)
