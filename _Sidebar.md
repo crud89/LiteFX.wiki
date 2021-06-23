@@ -1,7 +1,6 @@
 [Home](Home)
 
 [Getting Started](Getting-Started)
-- [Writing a Simple App](Writing-a-Simple-App)
 - [Switching Render Pipelines](Switching-Render-Pipelines)
 - [Texture Binding](Texture-Binding)
 - [Multiple Render Passes](Multiple-Render-Passes)
