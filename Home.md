@@ -16,7 +16,6 @@ This wiki is intended to complement the [documentation](https://litefx.crudolph.
   - [Application Model](Application-Model)
   - [Backends](Backends)
   - [Logging](Logging)
-
 - [CMake Integration](CMake-Integration)
   - [Shader Targets](Shader-Module-Targets)
   - [Asset Directories](Asset-Directories)
