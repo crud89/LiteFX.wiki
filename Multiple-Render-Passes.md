@@ -1,6 +1,15 @@
 This page describes how render passes are represented and implemented in LiteFX.
 
-## Defining and Using Render Passes
+- [Defining Render Passes](#defining-render-passes)
+  - [Render Target Types](#render-target-types)
+    - [Color Targets](#color-targets)
+    - [Depth/Stencil Targets](#depthstencil-targets)
+    - [Present Targets](#present-targets)
+  - [Mapping Input Attachments](#mapping-input-attachments)
+- [Using Render Passes](#using-render-passes)
+- [Multi-Sampling](#multi-sampling)
+
+## Defining Render Passes
 
 From an abstract point of view, [render passes](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_render_pass.html) in LiteFX are units of work for a GPU. They are executed strictly sequentially (i.e. there is no support for Vulkan sub-passes yet) and can be seen as a process, that writes into a specific set of [render targets](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_render_target.html). Render targets from other render passes, that have been executed within the same frame, but before the current render pass can be read by shaders of the current render pass, if they are mapped as [input attachments](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_input_attachment_mapping.html).
 
@@ -44,7 +53,7 @@ You can map as many input attachments as you like (i.e. as the driver supports).
 
 It is a good practice to put all input attachments into their own descriptor set and use only one descriptor set for input attachments. For DirectX 12, the runtime automatically generates a sampler at slot `0`, space `0` for input attachments, so make sure not to use this descriptor for other samplers when using input attachments. In Vulkan, no sampler is required to resolve input attachments.
 
-### Using a Render Pass
+## Using Render Passes
 
 A render pass needs to be started and ended. You have to ensure to always end a render pass before starting another one, keeping the sequential execution order intact. When starting a render pass, you specify the back buffer that is used by the current frame. This sets the active [frame buffer](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_frame_buffer.html) on the render pass, that should be used by the current back buffer for the frame.
 
