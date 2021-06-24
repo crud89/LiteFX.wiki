@@ -7,7 +7,7 @@ From an abstract point of view, [render passes](https://litefx.crudolph.io/docs/
 A render pass is defined as a child of a device:
 
 ```cxx
-auto renderPass = device->buildRenderPass()
+auto renderPass = device->buildRenderPass(MultiSamplingLevel::x4)
     .inputAttachment(0, *firstPass, 0)
     .inputAttachment(1, *secondPass, 0)
     .renderTarget(RenderTargetType::Present, Format::B8G8R8A8_SRGB, { 0.f, 0.f, 0.f, 0.f }, true, false, false)
