@@ -44,8 +44,29 @@ You can map as many input attachments as you like (i.e. as the driver supports).
 
 It is a good practice to put all input attachments into their own descriptor set and use only one descriptor set for input attachments. For DirectX 12, the runtime automatically generates a sampler at slot `0`, space `0` for input attachments, so make sure not to use this descriptor for other samplers when using input attachments. In Vulkan, no sampler is required to resolve input attachments.
 
+### Using a Render Pass
+
+A render pass needs to be started and ended. You have to ensure to always end a render pass before starting another one, keeping the sequential execution order intact. When starting a render pass, you specify the back buffer that is used by the current frame. This sets the active [frame buffer](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_frame_buffer.html) on the render pass, that should be used by the current back buffer for the frame.
+
+```cxx
+// Swap the back buffers for the next frame.
+auto backBuffer = m_device->swapChain().swapBackBuffer();
+
+// Other potential render passes and other work
+// ...
+
+// Begin the render pass by swapping the frame buffer for the current back buffer.
+renderPass->begin(backBuffer);
+
+// Actual rendering on this render pass.
+// ...
+
+// End the render pass.
+renderPass->end();
+```
+
 ## Multi-Sampling
 
-A render pass can be initialized with a certain multi-sampling level. This level is then used for all render targets. It can be changed by calling `changeMultiSamplingLevel`. This causes the [frame buffer](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_frame_buffer.html) to be reset. During this process, the frame buffer validates the specified number of samples for each render target format by calling the `maximumMultiSamplingLevel` method of the [parent device](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_graphics_device.html). If the specified level is not supported an error will be thrown. To prevent this, check the maximum sampling level for each render target format beforehand and stick to the minimum of all. Note that DirectX 12 requires hardware to at least support 8 samples per pixel. Thus it should be also always valid to use up to `x8` MSAA under Vulkan.
+A render pass can be initialized with a certain multi-sampling level. This level is then used for all render targets. It can be changed by calling `changeMultiSamplingLevel`. This causes the frame buffer to be reset. During this process, the frame buffer validates the specified number of samples for each render target format by calling the `maximumMultiSamplingLevel` method of the [parent device](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_graphics_device.html). If the specified level is not supported an error will be thrown. To prevent this, check the maximum sampling level for each render target format beforehand and stick to the minimum of all. Note that DirectX 12 requires hardware to at least support 8 samples per pixel. Thus it should be also always valid to use up to `x8` MSAA under Vulkan.
 
 When using multi-sampling, the behavior of the render pass and frame buffer slightly changes. Instead of directly writing into the back buffer, a new image is created for the render target (which requires more memory). When ending the render pass, the image will be resolved into the single-sample back buffer. This ensures best performance by exploiting modern and efficient swap-chain models.
