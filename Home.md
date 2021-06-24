@@ -5,7 +5,7 @@ This wiki is intended to complement the [documentation](https://litefx.crudolph.
 ## Table of Contents
 
 ### [Getting Started](Getting-Started)
-- [Switching Render Pipelines](Switching-Render-Pipelines)
+- [Render Pipelines](Render-Pipelines)
 - [Texture Binding](Texture-Binding)
 - [Multiple Render Passes](Multiple-Render-Passes)
 
