@@ -3,7 +3,7 @@
 [Getting Started](Getting-Started)
 - [Render Pipelines](Render-Pipelines)
 - [Texture Binding](Texture-Binding)
-- [Multiple Render Passes](Multiple-Render-Passes)
+- [Render Passes](Render-Passes)
 
 [Development Guide](Development-Guide)
 - [Custom Builds](Building-Guide)
