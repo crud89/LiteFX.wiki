@@ -1,7 +1,7 @@
 [Home](Home)
 
 [Getting Started](Getting-Started)
-- [Switching Render Pipelines](Switching-Render-Pipelines)
+- [Render Pipelines](Render-Pipelines)
 - [Texture Binding](Texture-Binding)
 - [Multiple Render Passes](Multiple-Render-Passes)
 
