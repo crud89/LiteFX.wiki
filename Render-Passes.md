@@ -7,6 +7,7 @@ This page describes how render passes are represented and implemented in LiteFX.
     - [Color Targets](#color-targets)
     - [Depth/Stencil Targets](#depthstencil-targets)
     - [Present Targets](#present-targets)
+  - [Render Target Blending](#render-target-blending)
   - [Mapping Input Attachments](#mapping-input-attachments)
 - [Using Render Passes](#using-render-passes)
 - [Multi-Sampling](#multi-sampling)
@@ -54,6 +55,10 @@ Present targets are similar to color targets, with the limitation that there can
 You can map as many input attachments as you like (i.e. as the driver supports). A input attachment is accessed from a descriptor. When defining an input attachment, you specify the descriptor binding, the input attachment should be accessed from. Furthermore, you specify the source render pass, which forms an implicit dependency (though it is not necessarily checked, if the preceding render pass has been executed). Furthermore you have to specify the location of the render target in the preceding render pass, that is mapped to the descriptor binding.
 
 It is a good practice to put all input attachments into their own descriptor set and use only one descriptor set for input attachments. For DirectX 12, the runtime automatically generates a sampler at slot `0`, space `0` for input attachments, so make sure not to use this descriptor for other samplers when using input attachments. In Vulkan, no sampler is required to resolve input attachments.
+
+#### Render Target Blending
+
+Render targets contain a blend state, that defines how the result of a draw call is blended with the already existing contents of the render target image. Each render target has a default blend state and can be blended independently from each other. This can be used for a wide range of applications and is typically used to implement transparency effects. Blend states are somewhat unintuitive, however there is a variety of sources online that discusses how they work. For example [this guide](https://www.khronos.org/opengl/wiki/Blending) also applies to modern graphics pipelines.
 
 ### Using Render Passes
 
