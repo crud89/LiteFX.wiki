@@ -2,6 +2,7 @@ If you want to learn how to write applications that use LiteFX, start by reading
 
 ### Getting Started
 
-- [Switching Render Pipelines](Switching-Render-Pipelines)
-- [Texture Binding](Texture-Binding)
-- [Multiple Render Passes](Multiple-Render-Passes)
+- [Render Passes](Render-Passes)
+- [Render Pipelines](Render-Pipelines)
+- [Descriptors and Descriptor Sets](Descriptors-and-Descriptor-Sets)
+- [Resource Binding](Resource-Binding)
