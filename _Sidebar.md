@@ -1,9 +1,10 @@
 [Home](Home)
 
 [Getting Started](Getting-Started)
-- [Render Pipelines](Render-Pipelines)
-- [Texture Binding](Texture-Binding)
 - [Render Passes](Render-Passes)
+- [Render Pipelines](Render-Pipelines)
+- [Descriptors and Descriptor Sets](Descriptors-and-Descriptor-Sets)
+- [Resource Binding](Resource-Binding)
 
 [Development Guide](Development-Guide)
 - [Custom Builds](Building-Guide)
@@ -15,9 +16,3 @@
 - [CMake Integration](CMake-Integration)
   - [Shader Targets](Shader-Module-Targets)
   - [Asset Directories](Asset-Directories)
-
-[Architecture](Architecture)
-- [Adapters and Devices](Adapters-and-Devices)
-- [Render Passes](Render-Passes)
-- [Render Pipelines](Render-Pipelines)
-- [Resource Bindings](Resource-Bindings)
