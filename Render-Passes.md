@@ -58,7 +58,7 @@ It is a good practice to put all input attachments into their own descriptor set
 
 #### Render Target Blending
 
-Render targets contain a blend state, that defines how the result of a draw call is blended with the already existing contents of the render target image. Each render target has a default blend state and can be blended independently from each other. This can be used for a wide range of applications and is typically used to implement transparency effects. Blend states are somewhat unintuitive, however there is a variety of sources online that discusses how they work. For example [this guide](https://www.khronos.org/opengl/wiki/Blending) also applies to modern graphics pipelines.
+Render targets contain a blend state, that defines how the result of a draw call is blended with the already existing contents of the render target image. Each render target has a default blend state and can be blended independently from each other. This can be used for a wide range of applications and is typically used to implement transparency effects. You can [browse online](https://en.wikipedia.org/wiki/Alpha_compositing) for more in-depth information on alpha blending and blend states.
 
 ### Using Render Passes
 
