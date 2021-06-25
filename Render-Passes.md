@@ -29,7 +29,7 @@ auto renderPass = device->buildRenderPass(MultiSamplingLevel::x4)
 
 There are three major types of render targets, a render pass can render into. A maximum number of eight render targets per render pass is supported, though this limit is not strictly enforced by LiteFX (i.e. you can safely define more render targets, however you might receive an error from the driver or the debug layer, when trying to bind the targets during runtime).
 
-Each render target is mapped to a location. A location may not be used twice for different render passes within the same render pass. Furthermore, the location range must be contiguous, i.e. there must not be any gaps in the locations.
+Each render target is mapped to a location. A location may not be used twice for different render targets within the same render pass. Furthermore, the location range must be contiguous, i.e. there must not be any gaps in the locations.
 
 Render targets have a format, which describes the memory layout of the image that backs the target. Note that not all combinations are valid. For example, you can naturally only use depth/stencil formats for depth/stencil render targets. Also only a limited number of formats is actually supported for present targets. You can use the `getSupportedFormats` method of the [device swap chain](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_swap_chain.html) to query the supported present target formats.
 
@@ -47,7 +47,7 @@ Currently only depth can be read from input attachments.
 
 ##### Present Targets
 
-Present targets are similar to color targets, with the limitation that there can also be only one present target render pass. Even more importantly, there can also only be one present target over *all* render passes and the render pass that contains the present target, should be the last render pass to be executed, since ending it automatically causes a write to the current back buffer. It is possible to execute other render passes after presenting, but it is not possible to read from present targets or call another `Present` until the back buffer has been switched on the swap chain (using `swapBackBuffer`).
+Present targets are similar to color targets, with the limitation that there can also be only one present target in a render pass. More importantly, there can also only be one present target over *all* render passes and the render pass that contains the present target, should be the last render pass to be executed, since ending it automatically causes a write to the current back buffer. It is possible to execute other render passes after presenting, but it is not possible to read from present targets or call another `Present` until the back buffer has been switched on the swap chain (using `swapBackBuffer`).
 
 #### Mapping Input Attachments
 
