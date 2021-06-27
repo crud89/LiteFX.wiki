@@ -3,10 +3,11 @@ You can imagine [descriptors](https://litefx.crudolph.io/docs/class_lite_f_x_1_1
 ## Descriptors and Descriptor Sets
 
 - [Descriptor Types](#descriptor-types)
-  - [Constant/Uniform Buffers](#constantuniform-buffers)
-  - [Storage Buffers](#storage-buffers)
+  - [Constant/Uniform Buffers](#constantuniform-and-storage-buffers)
+    - [Buffer Arrays](#buffer-arrays)
   - [Textures](#textures)
     - [Input Attachments](#input-attachments)
+    - [Texture Arrays](#texture-arrays)
   - [Samplers](#samplers)
 - [Descriptor Sets](#descriptor-sets)
 - [Nuances in Descriptor Handling between DirectX 12 and Vulkan](#nuances-in-descriptor-handling-between-directx-12-and-vulkan)
@@ -19,13 +20,23 @@ Currently LiteFX supports four descriptor types: constant/uniform buffers, stora
 
 [Constant (or uniform) buffers](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_constant_buffer.html) are the most simple form of passing data from the CPU to the GPU. A constant buffer can hold a single, read-only (hence the name) element that can be viewed from a shader. Typically constant buffers are short-lived, *Write once/Read once* objects with frequent changes between draw calls.
 
-#### Storage Buffers
+<!-- ... -->
+
+##### Buffer Arrays
+
+<!-- Element alignment, interface, etc. -->
 
 #### Textures
 
 ##### Input Attachments
 
+##### Texture Arrays
+
+<!-- Two types: Arrays = Texture[], Layers = Texture with multiple slices -->
+
 #### Samplers
+
+<!-- Sampler Arrays = Sampler[] -->
 
 ### Descriptor Sets
 
