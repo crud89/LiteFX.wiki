@@ -33,6 +33,7 @@ Currently LiteFX supports four descriptor types: constant/uniform buffers, stora
 ##### Texture Arrays
 
 <!-- Two types: Arrays = Texture[], Layers = Texture with multiple slices -->
+<!-- Copy from buffers: target element = mip/map level, elements = mip map count. Per mip/map: all slices must be in buffer. -->
 
 #### Samplers
 
