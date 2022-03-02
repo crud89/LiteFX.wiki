@@ -1,6 +1,6 @@
 This page lists common problems and pitfalls and ways how to avoid them.
 
-## Problems and FAQ
+## Build Errors
 
 ### DirectX Shaders won't compile (Error validating pipeline state).
 
@@ -28,3 +28,5 @@ If you are not sure where the currently installed compiler is located, you can r
 ```
 where.exe dxc.exe
 ```
+
+Alternatively, you can also use an custom build of *dxc* or a [full release](https://github.com/microsoft/DirectXShaderCompiler/releases/) installed to a custom location. Again, point to the installation directory by overwriting the `BUILD_DXC_COMPILER` variable.
