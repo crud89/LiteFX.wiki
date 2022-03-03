@@ -8,7 +8,7 @@
 
 [Development Guide](Development-Guide)
 - [Custom Builds](Building-Guide)
-  - [Problems & FAQ](Problems-and-FAQ)
+  - [Troubleshooting](Troubleshooting)
 - [API Concepts](API-Concepts)
   - [Builders](Builders)
   - [Application Model](Application-Model)
