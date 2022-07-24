@@ -164,7 +164,7 @@ public:
         this->instance()->m_bar = std::move(bar);
     }
 
-    BarBuilder& makeBar() {
+    BarBuilder makeBar() {
         return BarBuilder(*this);
     }
 };
