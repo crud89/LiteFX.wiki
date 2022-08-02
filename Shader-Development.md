@@ -53,4 +53,4 @@ This page guides you on how to write portable shader code, that can be shared be
 <!-- Keep in mind: Root sig *must* contain all descriptors, including from other shader modules! -->
 
 <!-- https://docs.microsoft.com/en-us/windows/win32/direct3d12/specifying-root-signatures-in-hlsl -->
-
+<!-- Note: Currently specifying descriptor tables is unsupported. All parameters need to be root parameters. -->
