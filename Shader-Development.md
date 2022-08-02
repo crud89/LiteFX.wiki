@@ -52,6 +52,7 @@ This page guides you on how to write portable shader code, that can be shared be
 <!-- Downside of explicit root signatures: re-using shaders may be harder. Root signature should only be provided in one shader module. Ex.: same VS, different PS: Provide root signature only in PS. -->
 <!-- Keep in mind: Root sig *must* contain all descriptors, including from other shader modules! -->
 <!-- Flags for CBV/SRV/RootConstants always defaulted to DATA_STATIC_WHILE_SET_AT_EXECUTE; for UAV: 0 (default). Shader visibility is ignored and set on a per-program base -->
+<!-- Multiple Root Constants: All put in one buffer on API side, offset is computed in the order they are listed in the root signature. -->
 
 <!-- https://docs.microsoft.com/en-us/windows/win32/direct3d12/specifying-root-signatures-in-hlsl -->
 <!-- Note: Currently specifying descriptor tables is unsupported. All parameters need to be root parameters. -->
