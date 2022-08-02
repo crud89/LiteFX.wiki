@@ -47,8 +47,10 @@ This page guides you on how to write portable shader code, that can be shared be
 <!-- Shaders expose data in their contract, not *how* to provide it. -->
 <!-- More of a problem for DX, less for Vulkan (Vk has integrated data types for input attachments and root constants). -->
 
-<!-- TL;DR: Use explicit root signatures, if you use input attachments or root constants. Disable warning using `DirectX12ShaderProgram::suppressMissingRootSignatureWarning`, if not possible. In DX: InputAttachments are mapped to textures. -->
+<!-- Use explicit root signatures, if you use input attachments or root constants. Disable warning using `DirectX12ShaderProgram::suppressMissingRootSignatureWarning`, if not possible. In DX: InputAttachments are mapped to textures. -->
 
+<!-- Downside of explicit root signatures: re-using shaders may be harder. Root signature should only be provided in one shader module. Ex.: same VS, different PS: Provide root signature only in PS. -->
+<!-- Keep in mind: Root sig *must* contain all descriptors, including from other shader modules! -->
 
 <!-- https://docs.microsoft.com/en-us/windows/win32/direct3d12/specifying-root-signatures-in-hlsl -->
 
