@@ -5,6 +5,7 @@
 - [Render Pipelines](Render-Pipelines)
 - [Descriptors and Descriptor Sets](Descriptors-and-Descriptor-Sets)
 - [Resource Binding](Resource-Binding)
+- [Shader Development](Shader-Development)
 
 [Development Guide](Development-Guide)
 - [Custom Builds](Building-Guide)
