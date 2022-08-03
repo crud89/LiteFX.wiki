@@ -15,6 +15,7 @@ This page guides you on how to write portable shader code, that can be shared be
 - **Do** use the `SPIRV`/`DXIL` macros defined by the intergrated [shader targets](shader-module-targets) to write API-specific code.
 - **Do** keep in mind the different definitions for push constants and input attachments between Vulkan and DirectX.
 - **Do** define root signatures explicitly when you want to use shader reflection.
+- **Don't** use static/immutable samplers for anything else than DirectX input attachments when using shader reflection.
 
 ### Shader Language
 
@@ -53,6 +54,7 @@ This page guides you on how to write portable shader code, that can be shared be
 <!-- Keep in mind: Root sig *must* contain all descriptors, including from other shader modules! -->
 <!-- Flags for CBV/SRV/RootConstants always defaulted to DATA_STATIC_WHILE_SET_AT_EXECUTE; for UAV: 0 (default). Shader visibility is ignored and set on a per-program base -->
 <!-- Multiple Root Constants: All put in one buffer on API side, offset is computed in the order they are listed in the root signature. -->
+<!-- Vulkan shader reflection does not support static/immutable samplers, so don't use shader reflection if you want to use them. -->
 
 <!-- https://docs.microsoft.com/en-us/windows/win32/direct3d12/specifying-root-signatures-in-hlsl -->
 <!-- Note: Currently specifying descriptor tables is unsupported. All parameters need to be root parameters. -->
