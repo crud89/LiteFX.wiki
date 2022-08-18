@@ -9,6 +9,8 @@ This wiki is intended to complement the [documentation](https://litefx.crudolph.
 - [Render Pipelines](Render-Pipelines)
 - [Descriptors and Descriptor Sets](Descriptors-and-Descriptor-Sets)
 - [Resource Binding](Resource-Binding)
+- [Shader Development](Shader-Development)
+- [Debugging](Debugging)
 
 ### [Development Guide](Development-Guide)
 - [Custom Builds](Building-Guide)
