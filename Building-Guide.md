@@ -6,7 +6,7 @@ This page guides you through the process of creating a custom build of the LiteF
 
 ## Building under Linux
 
-> Please note that Linux support is currently experimental and under active development.
+> ⚠ Please note that Linux support is currently experimental and under active development.
 
 Building under Linux only supports the Vulkan backend. Before attempting a build, there are some prerequisites that need to be installed:
 
