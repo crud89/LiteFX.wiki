@@ -15,4 +15,4 @@ sudo apt update && sudo apt upgrade
 sudo apt install g++ gdb make cmake ninja-build zip pkg-config libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev
 ```
 
-Additionally, the Vulkan SDK needs to be installed as described in [this guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started_ubuntu.html).
+Additionally, the Vulkan SDK needs to be installed as described in [this guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started.html).
