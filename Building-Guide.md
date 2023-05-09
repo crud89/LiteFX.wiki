@@ -1,18 +1,28 @@
 This page guides you through the process of creating a custom build of the LiteFX engine, its samples and tests.
 
-### Prerequisites
+## Building Guide
 
 In order for the project to be built, there are a few prerequisites that need to be present on your environment:
 
-- [C++23 compatible compiler](https://en.cppreference.com/w/cpp/compiler_support/23): At the moment only MSVC fully supports the required features.
-- [CMake](https://cmake.org/download/) (version 3.20 or higher). †
+- [C++23 compatible compiler](https://en.cppreference.com/w/cpp/compiler_support/23) †
+- [CMake](https://cmake.org/download/) (version 3.20 or higher). ‡
 - Optional: [LunarG Vulkan SDK](https://vulkan.lunarg.com/) 1.3.204.1 or later (required to build the Vulkan backend).
-- Optional: Custom [DXC](https://github.com/microsoft/DirectXShaderCompiler) build (required to build shaders for DirectX backend). ‡
 - Optional: Windows 10 SDK 10.0.19041.0 or later (required to build DirectX backend).
 
-† CMake 3.20 is part of Visual Studio 2019 version 16.10 and above. When using other compilers, CMake needs to be installed manually.
+† At the moment only MSVC 17.5 fully supports the required features.
 
-‡ Note that the LunarG Vulkan SDK (1.3.204.1 and above) ships with a pre-built DXC binary, that supports DXIL and SPIR-V code generation and thus should be favored over the DXC binary shipped with the Windows SDK, which only supports DXIL.
+‡ CMake 3.20 is part of Visual Studio 2019 version 16.10 and above. When using other compilers, CMake may have to be installed manually.
+
+#### Choosing a Shader Compiler
+
+Depending on which backends you want to support, you have to choose a shading language and shader compiler. Refer to the following table for mature differences:
+
+|       |  HLSL  |  GLSL  | HLSL Validation | Target DXIL ❎ | Target SPIR-V 🌋 |
+|:-----:|:------:|:------:|:---------------:|:---------------:|:----------------:|
+|  DXC  | ✔     | ❌     | ✔               | ✔              | ✔                |
+| GLSLC | ✔     |  ✔     | ❌              | ❌             | ✔                |
+
+If you are only ever targeting Vulkan and want to author shaders in GLSL, you can use `glslc`, which is included in the LunarG Vulkan SDK. Switching to HLSL and DXC allows you to re-use the same shader to target both backends. DXC is also included (since version 1.2.141.0) with support for both, DXIL and SPIR-V code generation and thus should be favored over the DXC binary shipped with the Windows SDK, which only supports targeting DXIL.
 
 ### Cloning the Repository
 
