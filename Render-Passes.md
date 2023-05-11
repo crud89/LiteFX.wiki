@@ -1,4 +1,4 @@
-This page describes how render passes are represented and implemented in LiteFX.
+Render passes are the fundamental building block of a *render graph*, i.e., the structured flow of your application for computing a frame. This page describes how render passes are represented and implemented in LiteFX.
 
 ## Render Passes
 
@@ -14,7 +14,7 @@ This page describes how render passes are represented and implemented in LiteFX.
 
 ### Defining Render Passes
 
-From an abstract point of view, [render passes](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_render_pass.html) in LiteFX are units of work for a GPU. They are executed strictly sequentially (i.e. there is no support for Vulkan sub-passes yet) and can be seen as a process, that writes into a specific set of [render targets](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_render_target.html). Render targets from other render passes, that have been executed within the same frame, but before the current render pass can be read by shaders of the current render pass, if they are mapped as [input attachments](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_input_attachment_mapping.html).
+From an abstract point of view, [render passes](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_render_pass.html) in LiteFX are units of work for a GPU. They are recorded and executed sequentially and can be seen as a process, that writes into a set of [render targets](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_render_target.html). Render targets from other render passes, that have been executed within the same frame, but before the current render pass can be read by shaders of the current render pass, if they are mapped as [input attachments](https://litefx.crudolph.io/docs/class_lite_f_x_1_1_rendering_1_1_i_input_attachment_mapping.html). Render passes can also render into persistent textures, that can be sampled later in the same or subsequent frames.
 
 A render pass is defined as a child of a device:
 
