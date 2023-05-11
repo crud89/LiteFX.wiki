@@ -1,6 +1,7 @@
 [Home](Home)
 
 [Getting Started](Getting-Started)
+- [Minimal Sample App](Minimal-Sample-App)
 - [Render Passes](Render-Passes)
 - [Render Pipelines](Render-Pipelines)
 - [Descriptors and Descriptor Sets](Descriptors-and-Descriptor-Sets)
