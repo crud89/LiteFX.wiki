@@ -5,8 +5,15 @@
 - [Render Pipelines](Render-Pipelines)
 - [Descriptors and Descriptor Sets](Descriptors-and-Descriptor-Sets)
 - [Resource Binding](Resource-Binding)
+- [Synchronization](Synchronization)
 - [Shader Development](Shader-Development)
 - [Debugging](Debugging)
+
+[Advanced Topics](Advanced-Topics)
+
+- [Performance Measurement](Performance-Measurement)
+- [Static Command Buffers](Static-Command-Buffers)
+- [Resource Aliasing](Resource-Aliasing)
 
 [Development Guide](Development-Guide)
 - [Custom Builds](Building-Guide)
