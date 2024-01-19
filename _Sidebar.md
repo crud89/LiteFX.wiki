@@ -9,6 +9,7 @@
 - [Synchronization](Synchronization)
 - [Shader Development](Shader-Development)
 - [Debugging](Debugging)
+- [Raytracing](Raytracing)
 
 [Advanced Topics](Advanced-Topics)
 
