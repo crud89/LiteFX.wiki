@@ -70,3 +70,52 @@ flowchart TD
 ```
 
 <!-- TODO: updating acceleration structures... -->
+
+## Raytracing Pipeline
+
+As mentioned above, the ray-tracing pipeline is vastly different from the rasterization pipeline, as it can store different shaders for different kinds of geometry and invoke them based on what geometry was hit.
+
+### Shader Types
+
+### Resource Binding
+
+There are two ways to bind resources to ray-tracing shaders:
+
+- **Global resources** are defined through the pipeline layout of the ray-tracing pipeline and are available for all shaders.
+- **Local resources** are defined for each shader individually. There are some restrictions to them, as detailed below.
+
+<!-- ... -->
+
+#### Global Resource Bindings
+
+<!-- TODO: Reflection... -->
+
+#### Local Resource Bindings
+
+Local resources only support buffers and constants. Textures cannot be bound to local shader resources. Instead, a constant can be used as a (non-uniform) resource index into a bindless texture array. From a shader they are accessed through an annotated `ConstantBuffer` like so:
+
+```hlsl
+struct BindingTableLayout
+{
+    StructuredBuffer<float3> VertexColors; // Buffer Reference
+    uint MaterialId; // Constant
+};
+
+[[vk::shader_record_ext]]
+ConstantBuffer<BindingTableLayout> ShaderBindingTable : register(b0, space1);
+```
+
+Or equally in GLSL:
+
+```glsl
+layout(buffer_reference, buffer_reference_align=8, scalar) buffer VertexColors {
+    vec3 colors[];
+};
+
+layout(shaderRecordEXT, std430) buffer ShaderBindingTable {
+    VertexColors colors; // Buffer reference
+    uint materialId; // Constant
+};
+```
+
+Keep in mind that each shader only allows one shader record structure.
