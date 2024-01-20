@@ -75,7 +75,23 @@ flowchart TD
 
 As mentioned above, the ray-tracing pipeline is vastly different from the rasterization pipeline, as it can store different shaders for different kinds of geometry and invoke them based on what geometry was hit.
 
-### Shader Types
+### Shader Module Types
+
+There are different types of shaders within a ray tracing pipeline, each have a different role and differ in the situation when they are invoked.
+
+#### Ray Generation
+
+<!-- There must be exactly one ray generation shader! -->
+
+#### Hit Groups
+
+A hit group refers to a group of shaders that is invoked, if a ray hits a geometry. It is defined by a unique index, that is passed to individual geometries when building the BLAS. Hit group indices must be continuous and unique, i.e., there must be no gaps between indices and no index must exist twice. A hit group must contain either an `Intersection` module, if the geometry is an bounding box or an `Any Hit`/`Closest Hit` module, if the geometry is a triangle mesh. In the later case, both module types are allowed to be combined, but at least one of them needs to exist in a hit group.
+
+#### Miss Shaders
+
+#### Callable Shaders
+
+<!-- `CallShader()` --> 
 
 ### Resource Binding
 
