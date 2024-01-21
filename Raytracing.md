@@ -108,6 +108,8 @@ There are two ways to bind resources to ray-tracing shaders:
 
 #### Local Resource Bindings
 
+<!-- Syntax below is not supported: https://github.com/microsoft/DirectXShaderCompiler/issues/4566. So either have a single buffer reference or a constant buffer containing push constants! -->
+
 Local resources only support buffers and constants. Textures cannot be bound to local shader resources. Instead, a constant can be used as a (non-uniform) resource index into a bindless texture array. From a shader they are accessed through an annotated `ConstantBuffer` like so:
 
 ```hlsl
