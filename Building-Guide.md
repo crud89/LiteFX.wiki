@@ -9,14 +9,43 @@ You can build the sources on your own. Currently only MSVC and Clang builds unde
 In order for the project to be built, there are a few prerequisites that need to be present on your environment:
 
 - [C++23 compatible compiler](https://en.cppreference.com/w/cpp/compiler_support/23): MSVC 17.10, Clang 18.0+ or GCC 14.2. †
-- [CMake](https://cmake.org/download/) (version 3.20 or higher). ‡
+- [CMake](https://cmake.org/download/) (version 3.23 or higher). ‡
 - Optional: [LunarG Vulkan SDK](https://vulkan.lunarg.com/) 1.3.204.1 or later (required to build the Vulkan backend). When targeting Linux, refer to [this guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started.html) for setting up the SDK.
 - When building for Windows: Windows 10 SDK 10.0.19041.0 or later (required to build DirectX backend).
 - When building for Linux: Install dependencies by executing `bash dependencies.sh`.
 
 † Note that Linux support is currently experimental and implemented on the [`feature/linux-support` branch](https://github.com/crud89/LiteFX/tree/feature/linux-support).
 
-‡ CMake 3.20 is part of Visual Studio 2022. When using other compilers, CMake needs to be installed manually.
+‡ CMake 3.23 is part of Visual Studio 2022 17.3.0 or later. When using other compilers, CMake needs to be installed manually.
+
+#### Setting up Linux builds
+
+If you want to target Linux, you may want to build GCC 14.2 on your own for the time being, as well as install DXC as an alternative to GLSLC ([see below](#Choosing-a-Shader-Compiler)). If you only want to target Windows at the moment, you may skip to the next section.
+
+First, to create a custom build of GCC 14.2 with support for the `<stacktrace>` library, you can run the following commands:
+
+```sh
+sudo apt install build-essential
+sudo apt install libmpfr-dev libgmp3-dev libmpc-dev -y
+wget http://ftp.gnu.org/gnu/gcc/gcc-14.2.0/gcc-14.2.0.tar.gz
+tar -xf gcc-14.2.0.tar.gz
+cd gcc-14.2.0
+./configure -v --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu --prefix=/usr/local/gcc-14.2.0 --enable-libstdcxx-backtrace --enable-checking=release --enable-languages=c,c++ --disable-multilib --program-suffix=-14.2.0
+make
+sudo make install
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/local/gcc-14.2.0/bin/g++14.2.0 14
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/local/gcc-14.2.0/bin/gcc14.2.0 14
+```
+
+Next, for DXC you can follow a similar procedure:
+
+```sh
+mkdir dxc && cd ./dxc/
+wget https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.8.2407/linux_dxc_2024_07_31.x86_64.tar.gz
+sudo mkdir /usr/local/dxc
+sudo tar -xf linux_dxc_2024_07_31.x86_64.tar.gz -C /usr/local/dxc/
+sudo update-alternatives --install /usr/bin/dxc dxc /usr/local/dxc/bin/dxc 2024
+```
 
 ### Build Process
 
