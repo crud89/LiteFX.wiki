@@ -8,13 +8,13 @@ You can build the sources on your own. Currently only MSVC and Clang builds unde
 
 In order for the project to be built, there are a few prerequisites that need to be present on your environment:
 
-- [C++23 compatible compiler](https://en.cppreference.com/w/cpp/compiler_support/23): MSVC 17.10, Clang 18.0+ or GCC 14.2. †
+- [C++23 compatible compiler](https://en.cppreference.com/w/cpp/compiler_support/23): MSVC 17.13, Clang 19.0+ or GCC 14.2. †
 - [CMake](https://cmake.org/download/) (version 3.23 or higher). ‡
 - Optional: [LunarG Vulkan SDK](https://vulkan.lunarg.com/) 1.3.204.1 or later (required to build the Vulkan backend). When targeting Linux, refer to [this guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started.html) for setting up the SDK.
 - When building for Windows: Windows 10 SDK 10.0.19041.0 or later (required to build DirectX backend).
 - When building for Linux: Install dependencies by executing `bash dependencies.sh`.
 
-† Note that Linux support is currently experimental and implemented on the [`feature/linux-support` branch](https://github.com/crud89/LiteFX/tree/feature/linux-support).
+† Note that Linux support is currently experimental and implemented on the [`feature/linux-support` branch](https://github.com/crud89/LiteFX/tree/feature/linux-support). When using Visual Studio, Clang and Clang-Cl (required to run tidy-targets for PR's) can both be installed using the Visual Studio installer.
 
 ‡ CMake 3.23 is part of Visual Studio 2022 17.3.0 or later. When using other compilers, CMake needs to be installed manually.
 
